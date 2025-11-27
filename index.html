@@ -1,0 +1,218 @@
+import React from "react";
+
+// Single-file React portfolio component using Tailwind CSS
+// Instructions: paste this file as App.jsx (or replace default export in your React app).
+// Requires Tailwind CSS configured in the project. Alternatively paste into CodeSandbox (Tailwind template) or Vite + Tailwind.
+
+export default function Portfolio() {
+  const skills = [
+    "Desain UI/UX",
+    "HTML & CSS",
+    "JavaScript (React)",
+    "Analisis Data",
+    "Penulisan Akademik",
+  ];
+
+  const experiences = [
+    {
+      role: "Admin & Humas (Freelance)",
+      period: "2022",
+      desc: "Mengelola komunikasi, event kecil, dan administrasi proyek."
+    },
+    {
+      role: "Karyawan Magang",
+      period: "2023",
+      desc: "Mendukung tim operasional dan membuat laporan bulanan."
+    }
+  ];
+
+  const projects = [
+    {
+      title: "Website Cafe Hampa",
+      tag: "Desain & Konten",
+      link: "#"
+    },
+    {
+      title: "Sistem Observasi Emosi (Prototype)",
+      tag: "Riset & Tools",
+      link: "#"
+    }
+  ];
+
+  const certificates = [
+    "Sertifikat Coursera: Basic UX",
+    "Pelatihan Administrasi Perkantoran",
+  ];
+
+  return (
+    <div className="min-h-screen bg-slate-50 text-slate-800">
+      <header className="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 text-white shadow-xl">
+        <div className="max-w-4xl mx-auto px-6 py-6 flex items-center justify-between">
+          <div>
+            <h1 className="text-2xl font-extrabold tracking-wide drop-shadow-md">Nama Anda</h1>
+            <p className="text-sm opacity-90">Portofolio — Kreatif, Modern, Profesional</p>
+          </div>
+          <nav className="space-x-4 text-sm font-medium">
+            <a href="#about" className="hover:underline">Tentang</a>
+            <a href="#skills" className="hover:underline">Skill</a>
+            <a href="#projects" className="hover:underline">Proyek</a>
+            <a href="#contact" className="hover:underline">Kontak</a>
+          </nav>
+        </div>
+      </header>
+
+      <main className="max-w-4xl mx-auto px-6 py-10">
+        {/* Hero */}
+        <section className="relative rounded-3xl overflow-hidden p-10 mb-10 bg-gradient-to-br from-white to-indigo-50 shadow-md">
+          <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-30"></div>
+
+          <div className="relative grid gap-6 md:grid-cols-2 items-center">
+            <div>
+              <p className="text-sm text-slate-500">Halo, saya</p>
+              <h2 className="text-4xl md:text-5xl font-extrabold leading-tight bg-gradient-to-r from-indigo-600 to-purple-600 text-transparent bg-clip-text">
+                Nama Anda — Kreator Digital & Admin Profesional
+              </h2>
+              <p className="mt-4 text-slate-600">Saya menggabungkan desain modern, penulisan rapi, dan kemampuan administrasi untuk menciptakan solusi yang efektif, estetis, dan mudah digunakan.</p>
+
+              <div className="mt-6 flex gap-3">
+                <a href="#contact" className="inline-block rounded-xl px-5 py-2 bg-indigo-600 text-white font-medium shadow-md hover:scale-105 transition">Hubungi Saya</a>
+                <a href="#projects" className="inline-block rounded-xl px-5 py-2 bg-white border shadow-sm font-medium hover:scale-105 transition">Lihat Proyek</a>
+              </div>
+
+              <div className="mt-6 text-sm text-slate-500">
+                <strong>Info singkat:</strong>
+                <ul className="list-disc ml-5 mt-2">
+                  <li>Berdomisili: Kota Anda</li>
+                  <li>Terbuka untuk kerja sama kreatif</li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="relative bg-white rounded-3xl shadow-xl p-6 border border-indigo-100">
+              <h3 className="font-semibold text-indigo-600">Profil Singkat</h3>
+              <p className="text-sm mt-2 text-slate-600">Mahasiswa | Admin | Desainer | Pembuat konten riset. Mengerjakan dokumen rapi, visual menarik, dan manajemen data kecil.</p>
+
+              <div className="mt-4">
+                <h4 className="text-sm font-medium text-slate-700">Skill Utama</h4>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {skills.map((s) => (
+                    <span key={s} className="text-xs px-3 py-1 rounded-full border bg-slate-50 hover:bg-slate-100 transition">{s}</span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-4 text-sm">
+                <h4 className="font-medium">Sertifikat</h4>
+                <ul className="list-disc ml-5 mt-2 text-slate-600">
+                  {certificates.map((c) => (
+                    <li key={c}>{c}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* About */}
+        <section id="about" className="mt-12 bg-white p-6 rounded-2xl shadow-sm">
+          <h3 className="text-lg font-semibold">Tentang Saya</h3>
+          <p className="mt-2 text-slate-600 text-sm">Isi bagian ini dengan perkenalan singkat: latar belakang pendidikan, minat, dan tujuan karier. Contoh: "Saya mahasiswa jurusan X, tertarik pada desain UI dan administrasi pendidikan. Ingin mengaplikasikan kemampuan analisis dan komunikasi dalam proyek sosial dan akademik."</p>
+        </section>
+
+        {/* Skills & Experience */}
+        <section id="skills" className="mt-6 grid gap-6 md:grid-cols-2">
+          <div className="bg-white p-6 rounded-2xl shadow-sm">
+            <h4 className="font-semibold">Keahlian</h4>
+            <div className="mt-3 space-y-2 text-sm text-slate-600">
+              {skills.map((s) => (
+                <div key={s} className="flex items-center justify-between">
+                  <span>{s}</span>
+                  <span className="text-xs">80%</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="bg-white p-6 rounded-2xl shadow-sm">
+            <h4 className="font-semibold">Pengalaman</h4>
+            <div className="mt-3 space-y-3 text-sm text-slate-600">
+              {experiences.map((e) => (
+                <div key={e.role}>
+                  <div className="flex items-center justify-between">
+                    <strong>{e.role}</strong>
+                    <span className="text-xs text-slate-400">{e.period}</span>
+                  </div>
+                  <p className="text-xs mt-1">{e.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Projects */}
+        <section id="projects" className="mt-12">
+          <h3 className="text-xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 text-transparent bg-clip-text">
+            Proyek Unggulan
+          </h3>
+
+          <div className="mt-5 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {projects.map((p) => (
+              <article
+                key={p.title}
+                className="relative overflow-hidden rounded-2xl shadow-md bg-white border group hover:shadow-xl hover:-translate-y-1 transition p-5"
+              >
+                <div className="absolute inset-0 opacity-10 bg-[url('https://grainy-gradients.vercel.app/noise.svg')]"></div>
+
+                <div className="relative">
+                  <h4 className="font-semibold text-slate-800 group-hover:text-indigo-600 transition">
+                    {p.title}
+                  </h4>
+                  <p className="text-xs text-slate-400 mt-1">{p.tag}</p>
+
+                  <p className="text-sm mt-3 text-slate-600">
+                    Proyek ini menonjolkan fokus pada desain modern, efisiensi kerja, dan pendekatan kreatif menggunakan alat digital.
+                  </p>
+
+                  <a
+                    href={p.link}
+                    className="inline-block mt-4 text-sm font-medium text-indigo-600 group-hover:underline"
+                  >
+                    Lihat Detail →
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* Certificates */}
+        <section className="mt-6 bg-white p-6 rounded-2xl shadow-sm">
+          <h3 className="font-semibold">Sertifikat & Pencapaian</h3>
+          <ul className="list-disc ml-5 mt-3 text-sm text-slate-600">
+            {certificates.map((c) => (
+              <li key={c}>{c}</li>
+            ))}
+          </ul>
+        </section>
+
+        {/* Contact */}
+        <section id="contact" className="mt-6 bg-white p-6 rounded-2xl shadow-sm">
+          <h3 className="font-semibold">Hubungi Saya</h3>
+          <p className="text-sm text-slate-600 mt-2">Isi pesan singkat, atau kirim email ke: <strong>email@anda.com</strong></p>
+
+          <form className="mt-4 grid gap-3 md:grid-cols-2">
+            <input className="p-3 border rounded-md text-sm" placeholder="Nama" />
+            <input className="p-3 border rounded-md text-sm" placeholder="Email" />
+            <input className="md:col-span-2 p-3 border rounded-md text-sm" placeholder="Judul pesan" />
+            <textarea className="md:col-span-2 p-3 border rounded-md text-sm" rows={4} placeholder="Tulis pesan..." />
+            <div className="md:col-span-2">
+              <button type="button" className="px-4 py-2 rounded-lg bg-indigo-600 text-white">Kirim Pesan</button>
+            </div>
+          </form>
+        </section>
+
+        <footer className="mt-10 text-center text-xs text-slate-400">© {new Date().getFullYear()} Nama Anda — Portofolio sederhana. Buat dengan ChatGPT.</footer>
+      </main>
+    </div>
+  );
+}
